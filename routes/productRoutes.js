@@ -58,14 +58,53 @@ router.delete("/api/products/:id", async (req, res) => {
 
 router.get("/api/products", async (req, res) => {
     try {
-        const findProduct = await Product.find({
-            category: "",
-            minPrice: {price: {$gte: Number}},
-            maxPrice: {price: {$lte: Number}},
+        const {
+            category,
+            minPrice,
+            maxPrice,
+            sortBy,
+            page = 1,
+            limit = 10
+        } = req.query;
+
+        const query = {};
+
+        if (category) {
+            query.category = category;
+        }
+
+        if (minPrice || maxPrice) {
+            query.price = {};
+
+            if (minPrice) {
+                query.price.$gte = Number(minPrice);
+            }
+
+            if (maxPrice) {
+                query.price.$lte = Number(maxPrice)
+            }
+        }
+
+        let sortOption = {};
+
+        if (sortBy === "price_asc") {
+            sortOption.price = 1;
+        } else if (sortBy === "price_desc") {
+            sortOption.price = -1;
+        }
+
+        const prdcts = await Product.find(query)
+            .select("name description price category inStock")
+            .sort(sortOption)
+            .skip((Number(page) - 1) * Number(limit))
+            .limit(Number(limit))
+
+            res.json(prdcts) 
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
         })
-        .select({name: 1, description: 1, price: 1, catergory: 1, inStock: 1, _id: 0})
-        .sort({price: -1})
-        
     }
 })
 
