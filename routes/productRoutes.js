@@ -63,6 +63,9 @@ router.get("/api/products", async (req, res) => {
             minPrice: {price: {$gte: Number}},
             maxPrice: {price: {$lte: Number}},
         })
+        .select({name: 1, description: 1, price: 1, catergory: 1, inStock: 1, _id: 0})
+        .sort({price: -1})
+        
     }
 })
 
