@@ -42,6 +42,25 @@ router.put("/api/products/:id", async (req, res) => {
     }
 })
 
+router.delete("/api/products/:id", async (req, res) => {
+    try {
+        const deleteProduct = await Product.findByIdAndDelete(req.params.id)
+
+        res.sendStatus(204)
+    } catch (error) {
+        console.error('Error deleting book', error);
+
+        res.status(404).json({
+            message: error.message
+        })
+    }
+});
+
+router.get("/api/products", async (req, res) => {
+    try {
+        const findProduct = await 
+    }
+})
 
 
 

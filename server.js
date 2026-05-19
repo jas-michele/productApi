@@ -16,9 +16,7 @@ app.get("/", productRoutes);
 
 app.put("/", productRoutes);
 
-
-
-
+app.delete("/", productRoutes);
 app.get("/", (req, res) => {
     res.send("testing...")
 })
