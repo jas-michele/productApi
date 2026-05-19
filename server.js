@@ -3,6 +3,7 @@ const app = express();
 
 const mongoose = require('mongoose');
 require('dotenv').config();
+require("./config/connection")
 const PORT = process.env.PORT;
 
 app.use(express.json());
