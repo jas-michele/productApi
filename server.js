@@ -5,11 +5,12 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 require("./config/connection")
 const PORT = process.env.PORT;
+const productRoutes = require('./routes/productRoutes');
 
 app.use(express.json());
 
 
-
+app.use("/", productRoutes);
 
 
 
