@@ -58,7 +58,11 @@ router.delete("/api/products/:id", async (req, res) => {
 
 router.get("/api/products", async (req, res) => {
     try {
-        const findProduct = await 
+        const findProduct = await Product.find({
+            category: "",
+            minPrice: {price: {$gte: Number}},
+            maxPrice: {price: {$lte: Number}},
+        })
     }
 })
 
