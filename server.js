@@ -12,6 +12,8 @@ app.use(express.json());
 
 app.use("/", productRoutes);
 
+app.get("/", productRoutes);
+
 
 
 

@@ -16,4 +16,19 @@ router.post("/api/products", async (req, res) => {
     }
 })
 
+router.get("/api/products/:id", async (req, res) => {
+    try {
+        const result = await Product.findById(req.params.id);
+        res.json(result);
+    } catch (error) {
+        console.error("Error locating product by id", error);
+
+        res.status(404).json({
+            
+        })
+    }
+})
+
+
+
 module.exports = router;
