@@ -14,7 +14,7 @@ app.use("/", productRoutes);
 
 app.get("/", productRoutes);
 
-
+app.put("/", productRoutes);
 
 
 

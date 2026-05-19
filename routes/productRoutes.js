@@ -29,6 +29,20 @@ router.get("/api/products/:id", async (req, res) => {
     }
 })
 
+router.put("/api/products/:id", async (req, res) => {
+    try {
+        const updateProduct = await Product.findByIdAndUpdate(req.params.id, req.body, {returnDocument: 'after'});
+        res.json(updateProduct);
+    } catch (error) {
+        console.error("Failed to update product", error);
+
+        res.status(404).json({
+            message: error.message
+        })
+    }
+})
+
+
 
 
 
