@@ -24,7 +24,7 @@ router.get("/api/products/:id", async (req, res) => {
         console.error("Error locating product by id", error);
 
         res.status(404).json({
-            
+            message: error.message    
         })
     }
 })
